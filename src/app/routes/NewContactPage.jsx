@@ -1,9 +1,10 @@
+import NewContactContainer from '../../features/contacts/contact-form/NewContactContainer';
 
 const NewContactPage = () => {
 
     return (
         <div>
-            <h1>New Contact</h1>
+            <NewContactContainer />
         </div>
     )
 }
