@@ -1,9 +1,10 @@
+import ContactsContainer from "../../features/contacts/contacts-list/ContactsContainer";
 
 const ContactsPage = () => {
 
     return (
         <div>
-            <h1>List of Contacts</h1>
+            <ContactsContainer />
         </div>
     )
 }
