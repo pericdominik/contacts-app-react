@@ -14,13 +14,17 @@ const Contacts = ({ contacts }) => {
 
     return(
         <div>
+            <h1>Contacts</h1>
+            <Link to="/contacts/new">New Contact</Link>
             <ul>
                 {contacts.map((contact) => (
                     <li key={contact.id}>
-                        <Link to={`/contacts/&{contact.id}`}>
+                        <Link to={`/contacts/${contact.id}`}>
                             {contact.firstName} {contact.lastName}, 
                         </Link>
-                        { contact.address}, {contact.mobile}, {contact.email}, OIB: {contact.oib}
+                        
+                        {contact.hasMobile && <span> Mobitel: {contact.mobile}</span>}
+                        {contact.hasEmail && <span> Email: {contact.email}</span>}
                     </li>
                 ))}
             </ul>

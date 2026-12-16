@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import ContactForm from "./ContactForm";
 import { addContact } from "../api/contactsStorage";
+import { message } from "antd";
 
 
 const NewContactContainer = () => {
@@ -8,6 +9,7 @@ const NewContactContainer = () => {
 
     const handleSubmit = (values) => {
         const newContact = addContact(values);
+        message.success("Contact added successfully")
         navigate(`/contacts/${newContact.id}`)
     }
 

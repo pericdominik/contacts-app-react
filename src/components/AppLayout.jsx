@@ -4,7 +4,7 @@ const AppLayout = () => {
 
     return (
         <div>
-            <nav>
+            <nav style={{ display: 'flex', gap: 20, marginBottom: 12}}> 
                 <Link to="/contacts">Contacts</Link>
                 <Link to="/contacts/new">New Contact</Link>
             </nav>
