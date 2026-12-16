@@ -14,8 +14,7 @@ const Contacts = ({ contacts }) => {
 
     return(
         <div>
-            <h1>Contacts</h1>
-            <Link to="/contacts/new">New Contact</Link>
+            <h1 style={{ textAlign: "center"}}>Contacts</h1>
             <ul>
                 {contacts.map((contact) => (
                     <li key={contact.id}>
@@ -28,6 +27,7 @@ const Contacts = ({ contacts }) => {
                     </li>
                 ))}
             </ul>
+            <Link to="/contacts/new">New Contact</Link>
         </div>
     )
 }

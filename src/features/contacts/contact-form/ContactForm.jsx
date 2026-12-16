@@ -21,6 +21,7 @@ const ContactForm = ( {initialValues, onSubmit, onCancel }) => {
 
     return (
         <div>
+            <h1 style={{ textAlign: "center"}}>Contact Form</h1>
             <Form form={form} layout="vertical" initialValues={initialValues} onFinish={handleFinish}>
                 <Form.Item name="firstName" label="Name" rules={[{ required: true, message:'Name is required', whitespace: true}]}>
                     <Input />
