@@ -1,6 +1,6 @@
 import { useNavigate, useParams } from "react-router-dom"
-import { getContactById } from "../api/contactsStorage";
-import { Button, Result } from "antd";
+import { deleteContact, getContactById } from "../api/contactsStorage";
+import { Button, message, Result } from "antd";
 import ContactDetails from "./ContactDetails";
 
 const ContactDetailsContainer = () => {
@@ -8,6 +8,12 @@ const ContactDetailsContainer = () => {
     const contact = getContactById(contactId);
 
     const navigate = useNavigate();
+
+    const handleDelete= () => {
+        deleteContact(contact.id);
+        message.success('Contact removed');
+        navigate('/contacts');
+    }
 
     if(!contact){
         <Result 
@@ -21,7 +27,7 @@ const ContactDetailsContainer = () => {
 
     return (
         <div>
-            <ContactDetails contact={contact} /> 
+            <ContactDetails contact={contact} onDelete={handleDelete} /> 
         </div>
     )
 }
