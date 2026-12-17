@@ -1,9 +1,10 @@
+import LoginContainer from "../../features/auth/login-form/LoginContainer";
 
 const LoginPage = () => {
 
     return(
         <div>
-            <h1>Login Page</h1>
+            <LoginContainer />
         </div>
     )
 }
