@@ -1,9 +1,9 @@
 
-import { Button, Checkbox, Form, Input } from "antd";
+import { Button, Checkbox, Form, Input, Card } from "antd";
 import { useState } from "react";
 
 
-const ContactForm = ( {initialValues, onSubmit, onCancel }) => {
+const ContactForm = ( {initialValues, onSubmit, onCancel, title }) => {
     const [form] = Form.useForm();
     const[submitted, setSubmitted] = useState(false)
 
@@ -20,7 +20,7 @@ const ContactForm = ( {initialValues, onSubmit, onCancel }) => {
 
 
     return (
-        <div>
+        <Card title={title} style={{maxWidth: 800, margin: "40px auto"}}>
             <h1 style={{ textAlign: "center"}}>Contact Form</h1>
             <Form form={form} layout="vertical" initialValues={initialValues} onFinish={handleFinish}>
                 <Form.Item name="firstName" label="Name" rules={[{ required: true, message:'Name is required', whitespace: true}]}>
@@ -73,7 +73,7 @@ const ContactForm = ( {initialValues, onSubmit, onCancel }) => {
                 <Button onClick={onCancel} style={{marginLeft: 8}}>Cancel</Button>
 
             </Form>
-        </div>
+        </Card>
     )
 }
 

@@ -1,12 +1,11 @@
-import { Button, Descriptions, Space, Popconfirm } from "antd";
+import { Button, Descriptions, Space, Popconfirm, Card } from "antd";
 import { useNavigate } from "react-router-dom";
 
 const ContactDetails = ({ contact, onDelete }) => {
     const navigate = useNavigate()
 
     return(
-        <div>
-            <h1 style={{textAlign: "center"}}>Contact Details</h1>
+        <Card title="Contact Details" style={{ maxWidth: 800, margin: "40px auto"}}> 
             <Descriptions column={1} bordered>
                 <Descriptions.Item label="FirstName">{contact.firstName}</Descriptions.Item>
                 <Descriptions.Item label="LastName">{contact.lastName}</Descriptions.Item>
@@ -20,14 +19,14 @@ const ContactDetails = ({ contact, onDelete }) => {
                 )}
             </Descriptions>
 
-            <Space style= {{ marginTop: 20 }}>
+            <Space style= {{ marginTop: 20, width:"100%", justifyContent:"center" }}>
                 <Button type="primary" onClick={() => navigate(`/contacts/${contact.id}/edit`)}>Edit</Button>
                 <Popconfirm title="Delete Contact" okText="Yes" cancelText="No" onConfirm={onDelete}>
                     <Button danger>Delete</Button>
                 </Popconfirm>
                 <Button onClick={() => navigate('/contacts')}>Back</Button>
             </Space>
-        </div>
+        </Card>
     )
 }
 

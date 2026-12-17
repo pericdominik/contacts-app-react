@@ -1,9 +1,9 @@
-import { Button, Input, Alert, Form } from "antd";
+import { Button, Input, Alert, Form, Card } from "antd";
 
 const LoginForm = ( { onSubmit, error }) => {
 
     return (
-        <div>
+        <Card style={{maxWidth: 600, margin: "40px auto"}}>
             <h2>Login</h2>
             <Form layout="vertical" onFinish={onSubmit}>
                 <Form.Item name="username" label="Username" rules={[
@@ -23,7 +23,7 @@ const LoginForm = ( { onSubmit, error }) => {
                     Login
                 </Button>
             </Form>
-        </div>
+        </Card>
     )
 }
 
