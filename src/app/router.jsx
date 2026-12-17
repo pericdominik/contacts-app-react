@@ -6,16 +6,25 @@ import ContactDetailsPage from "./routes/ContactDetailsPage";
 import EditContactPage from "./routes/EditContactPage";
 import AppLayout from "../components/AppLayout";
 import NotFound from "../components/NotFound";
+import ProtectedRoute from "../features/auth/protected-route/ProtectedRoute";
 
 const router = createBrowserRouter([
     {path:'/', element: <ContactsPage />},
     {path:'/login', element: <LoginPage />},
-    {element:<AppLayout />, children:[
-        {path:'/contacts', element: <ContactsPage />},
-        {path:'/contacts/new', element: <NewContactPage />},
-        {path:'/contacts/:contactId', element: <ContactDetailsPage />},
-        {path:'/contacts/:contactId/edit', element: <EditContactPage />},
-    ]},
+
+    {   element: <ProtectedRoute />,
+        children: [
+            {
+                element: <AppLayout />,
+                children: [
+                    {path:'/contacts', element: <ContactsPage />},
+                    {path:'/contacts/new', element: <NewContactPage />},
+                    {path:'/contacts/:contactId', element: <ContactDetailsPage />},
+                    {path:'/contacts/:contactId/edit', element: <EditContactPage />},
+                ]
+            }
+        ]
+    },
     {path:'*', element: <NotFound />},
 ])
 
